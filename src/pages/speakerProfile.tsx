@@ -22,11 +22,9 @@ function SpeakerProfile() {
 		/>
       {/* Back button */}
       <div className="max-w-4xl mx-auto px-6 pt-8">
-        <Button variant="ghost" className="-ml-3">
-          <Link to="/#speakers" className="flex items-center justify-center">
+        <Button variant="ghost" className="-ml-3" render={<Link to="/#keynotes" />}>
             <ArrowLeft className="size-4 mr-2" /> Back to Speakers
-          </Link>
-        </Button>
+          </Button>
       </div>
 
       <motion.div
@@ -54,11 +52,9 @@ function SpeakerProfile() {
 
             <div className="flex items-center gap-2 mt-1">
               {speaker.linkedin && (
-                <Button variant="outline" size="sm">
-                  <a href={speaker.linkedin} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2">
+                <Button variant="outline" render={<a href={speaker.linkedin} target="_blank" rel="noreferrer" />}>
 					<IconBrandLinkedin className="size-4" /> Connect on LinkedIn
-                  </a>
-                </Button>
+                  </Button>
               )}
             </div>
           </div>
@@ -94,7 +90,7 @@ function SpeakerProfile() {
                   <img
                     src={s.photo}
                     alt={s.name}
-                    className="w-12 h-12 rounded-full object-cover object-top shrink-0"
+                    className="w-12 h-12 object-cover object-top shrink-0"
                   />
                   <div className="flex flex-col gap-0.5 flex-1 min-w-0">
                     <span className="font-heading font-semibold text-sm truncate">

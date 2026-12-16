@@ -1,150 +1,70 @@
-// src/components/Navbar.tsx
-import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
-import { Menu, Moon, Sun, Search } from "lucide-react"
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-  SheetClose,
-} from "@/components/ui/sheet"
-import { Separator } from "@/components/ui/separator"
+import { Menu } from "lucide-react"
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet"
 import { event } from "@/data/event"
 
 const navLinks = [
-	// { label: "Schedule", href: "/#schedule" },
-	// { label: "Speakers", href: "/#speakers" },
-	// { label: "FAQ",      href: "/#faq"      },
-	// { label: "Tickets",  href: "/#tickets"  },
-	{ label: "About",    href: "/about"     },
-	{ label: "Gallery",  href: "/gallery"   },
-	{ label: "Past Events", href: "/events"    },
+	{ label: "Speakers", href: "/#keynotes" },
+	{ label: "Run of night", href: "/#night" },
+	{ label: "Your kit", href: "/kit" },
+]
+const moreLinks = [
+	{ label: "About", href: "/about" },
+	{ label: "Gallery", href: "/gallery" },
+	{ label: "Past events", href: "/events" },
 ]
 
-interface NavbarProps {
-	theme: "light" | "dark"
-	onToggleTheme: () => void
-	onOpenPalette: () => void
-}
+const wordmark = (
+	<>TIN<span className="text-violet">/</span>{event.year}</>
+)
 
-export function Navbar({ theme, onToggleTheme, onOpenPalette }: NavbarProps) {
-	const [scrolled, setScrolled] = useState(false)
-
-	useEffect(() => {
-		const handler = () => setScrolled(window.scrollY > 20)
-		window.addEventListener("scroll", handler)
-		return () => window.removeEventListener("scroll", handler)
-	}, [])
-
+export function Navbar() {
 	return (
-		<header
-			className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-				scrolled
-				? "bg-background/80 backdrop-blur-md border-b border-border"
-				: "bg-transparent"
-			}`}
-			>
-			<nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-				{/* Logo */}
-				<Link to="/" className="flex items-center gap-2">
-				<img
-					src={theme === "light" ? "/logo-dark.svg" : "/logo-light.svg"}
-					alt="TIN Logo"
-					className="size-12 w-auto"
-				/>
-				<span className="font-heading font-bold text-lg hidden sm:block">
-					Tech Industry Night
-				</span>
-				</Link>
+		<header className="fixed top-0 inset-x-0 z-50 bg-paper border-b-2 border-ink">
+			<nav aria-label="Main" className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+				<Link to="/" className="font-heading text-3xl inline-flex h-11 items-center">{wordmark}</Link>
 
-				{/* Desktop links */}
-				<div className="hidden md:flex items-center gap-6">
-				{navLinks.map((link) => (
+				<div className="hidden md:flex items-center gap-8">
+					{navLinks.map((l) => (
+						<a key={l.href} href={l.href} className="label-mono underline underline-offset-4 hover:text-violet">
+							{l.label}
+						</a>
+					))}
 					<a
-					key={link.href}
-					href={link.href}
-					className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-					>
-					{link.label}
-					</a>
-				))}
-				</div>
-
-				{/* Right side */}
-				<div className="flex items-center gap-2">
-				{/* Theme toggle */}
-				<button
-					onClick={onToggleTheme}
-					aria-label="Toggle theme"
-					className="inline-flex items-center justify-center h-9 w-9 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-				>
-					{theme === "dark" ? (
-					<Sun className="h-4 w-4" />
-					) : (
-					<Moon className="h-4 w-4" />
-					)}
-				</button>
-
-				{/* Command palette trigger */}
-				{/* <button
-					onClick={onOpenPalette}
-					className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-muted/30 text-xs text-muted-foreground hover:border-primary/40 hover:bg-muted/50 transition-colors"
-				>
-					<Search className="size-3" />
-					<span>Search</span>
-					<kbd className="font-mono text-[10px] bg-background border border-border rounded p-1">
-					ctrl + K
-					</kbd>
-				</button> */}
-
-				{/* Get tickets */}
-				{/* <a
-					href={event.ticketingUrl}
-					target="_blank"
-					rel="noreferrer"
-					className="hidden md:inline-flex items-center justify-center text-sm font-medium h-9 px-4 rounded-md bg-brand-gradient text-white hover:opacity-90 transition-opacity"
-				>
-					Get Tickets
-				</a> */}
-
-				{/* Mobile menu */}
-				<Sheet>
-					<SheetTrigger className="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors">
-					<Menu className="h-4 w-4" />
-					</SheetTrigger>
-					<SheetContent side="right" className="w-72">
-					<div className="flex flex-col gap-6 mt-8">
-						{navLinks.map((link) => (
-						<SheetClose key={link.href}>
-							<a
-							href={link.href}
-							className="text-lg font-heading font-semibold hover:text-primary transition-colors"
-							>
-							{link.label}
-							</a>
-						</SheetClose>
-						))}
-						<Separator />
-						<button
-						onClick={onOpenPalette}
-						className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-muted/30 text-sm text-muted-foreground hover:border-primary/40 transition-colors"
-						>
-						<Search className="size-4" />
-						<span>Search</span>
-						</button>
-
-						<a
 						href={event.ticketingUrl}
 						target="_blank"
 						rel="noreferrer"
-						className="inline-flex items-center justify-center text-sm font-medium h-10 px-4 rounded-md bg-brand-gradient text-white hover:opacity-90 transition-opacity w-full"
-						>
-						Get Tickets
-						</a>
-					</div>
+						className="label-mono bg-ink text-paper px-4 h-11 inline-flex items-center hover:bg-violet hover:text-white"
+					>
+						Get tickets
+					</a>
+				</div>
+
+				<Sheet>
+					<SheetTrigger
+						aria-label="Open menu"
+						className="md:hidden inline-flex size-11 items-center justify-center border-2 border-ink"
+					>
+						<Menu className="size-5" />
+					</SheetTrigger>
+					<SheetContent side="right" className="w-72 bg-paper">
+						<div className="flex flex-col gap-5 mt-12 px-4">
+							{[...navLinks, ...moreLinks].map((l) => (
+								<SheetClose key={l.href} nativeButton={false} render={<a href={l.href} />} className="font-heading text-3xl uppercase text-left">
+									{l.label}
+								</SheetClose>
+							))}
+							<a
+								href={event.ticketingUrl}
+								target="_blank"
+								rel="noreferrer"
+								className="label-mono bg-ink text-paper h-12 inline-flex items-center justify-center"
+							>
+								Get tickets →
+							</a>
+						</div>
 					</SheetContent>
 				</Sheet>
-				</div>
 			</nav>
 		</header>
 	)

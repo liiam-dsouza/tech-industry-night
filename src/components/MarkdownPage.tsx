@@ -8,7 +8,7 @@ interface MarkdownPageProps {
 export function MarkdownPage({ content }: MarkdownPageProps) {
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto px-6 py-24 prose prose-neutral dark:prose-invert max-w-7xl">
+      <div className="mx-auto px-6 py-24 prose prose-neutral max-w-7xl break-words">
         <ReactMarkdown>
           {content}
         </ReactMarkdown>

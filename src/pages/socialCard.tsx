@@ -18,6 +18,22 @@ const cardStyles: { id: CardStyle; label: string; subtitle: string }[] = [
   { id: "industry",  label: "I'm an Industry Rep", subtitle: "For industry attendees" },
 ]
 
+const INK = "#111111", PAPER = "#F4F3EE"
+const HEAD = "'Archivo Variable', sans-serif"
+const MONO = "'JetBrains Mono Variable', monospace"
+// Badge fill + text colour per card type (each pair passes 4.5:1)
+const badgeColors: Record<CardStyle, { bg: string; fg: string }> = {
+  attending: { bg: "#3A2BE0", fg: "#ffffff" },
+  speaking:  { bg: "#FF5CA8", fg: INK },
+  industry:  { bg: "#C8F53C", fg: INK },
+}
+
+function heavy(ctx: CanvasRenderingContext2D, px: number) {
+  ctx.font = `900 ${px}px ${HEAD}`
+  // fontStretch isn't in every TS lib version; it's a no-op where unsupported.
+  ;(ctx as CanvasRenderingContext2D & { fontStretch?: string }).fontStretch = "semi-condensed"
+}
+
 function drawCard(
   canvas: HTMLCanvasElement,
   name: string,
@@ -28,182 +44,88 @@ function drawCard(
 ) {
   const ctx = canvas.getContext("2d")
   if (!ctx) return
-
   canvas.width  = CARD_WIDTH
   canvas.height = CARD_HEIGHT
-
-  // Rounded clip path
-  ctx.beginPath()
-  const r = 0
-  ctx.moveTo(r, 0)
-  ctx.lineTo(CARD_WIDTH - r, 0)
-  ctx.quadraticCurveTo(CARD_WIDTH, 0, CARD_WIDTH, r)
-  ctx.lineTo(CARD_WIDTH, CARD_HEIGHT - r)
-  ctx.quadraticCurveTo(CARD_WIDTH, CARD_HEIGHT, CARD_WIDTH - r, CARD_HEIGHT)
-  ctx.lineTo(r, CARD_HEIGHT)
-  ctx.quadraticCurveTo(0, CARD_HEIGHT, 0, CARD_HEIGHT - r)
-  ctx.lineTo(0, r)
-  ctx.quadraticCurveTo(0, 0, r, 0)
-  ctx.closePath()
-  ctx.fillStyle = "#0D0F1A"
-  ctx.fill()
-  ctx.clip()
-
-  // Background glows
-  const glow1 = ctx.createRadialGradient(200, 200, 0, 200, 200, 600)
-  glow1.addColorStop(0, "rgba(124, 58, 237, 0.25)")
-  glow1.addColorStop(1, "rgba(124, 58, 237, 0)")
-  ctx.fillStyle = glow1
-  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT)
-
-  const glow2 = ctx.createRadialGradient(900, 900, 0, 900, 900, 600)
-  glow2.addColorStop(0, "rgba(233, 30, 140, 0.2)")
-  glow2.addColorStop(1, "rgba(233, 30, 140, 0)")
-  ctx.fillStyle = glow2
-  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT)
-
-  // Photo — circular, top right
-  if (photo) {
-    const photoSize   = 280
-    const photoX      = CARD_WIDTH - photoSize - 80
-    const photoY      = 80
-    const photoRadius = photoSize / 2
-    const photoCX     = photoX + photoRadius
-    const photoCY     = photoY + photoRadius
-
-    // Gradient ring
-    const ringGradient = ctx.createLinearGradient(photoX, photoY, photoX + photoSize, photoY + photoSize)
-    ringGradient.addColorStop(0, "#E91E8C")
-    ringGradient.addColorStop(0.5, "#7C3AED")
-    ringGradient.addColorStop(1, "#F97316")
-
-    ctx.beginPath()
-    ctx.arc(photoCX, photoCY, photoRadius + 6, 0, Math.PI * 2)
-    ctx.strokeStyle = ringGradient
-    ctx.lineWidth = 6
-    ctx.stroke()
-
-    // Clip photo to circle
-    ctx.save()
-    ctx.beginPath()
-    ctx.arc(photoCX, photoCY, photoRadius, 0, Math.PI * 2)
-    ctx.clip()
-
-    // Cover fit
-    const aspect = photo.width / photo.height
-    let sx = 0, sy = 0, sw = photo.width, sh = photo.height
-    if (aspect > 1) {
-      sw = photo.height
-      sx = (photo.width - sw) / 2
-    } else {
-      sh = photo.width
-      sy = (photo.height - sh) / 2
-    }
-    ctx.drawImage(photo, sx, sy, sw, sh, photoX, photoY, photoSize, photoSize)
-    ctx.restore()
-  }
-
-  // Gradient border
-  const borderGradient = ctx.createLinearGradient(0, 0, CARD_WIDTH, CARD_HEIGHT)
-  borderGradient.addColorStop(0, "#E91E8C")
-  borderGradient.addColorStop(0.5, "#7C3AED")
-  borderGradient.addColorStop(1, "#F97316")
-  ctx.strokeStyle = borderGradient
-  ctx.lineWidth = 8
-  ctx.strokeRect(4, 4, CARD_WIDTH - 8, CARD_HEIGHT - 8)
-
-  // Badge pill
-  const badgeGradient = ctx.createLinearGradient(80, 0, 380, 0)
-  badgeGradient.addColorStop(0, "#E91E8C")
-  badgeGradient.addColorStop(0.5, "#7C3AED")
-  badgeGradient.addColorStop(1, "#F97316")
-
-  const badgeText = style === "attending"
-    ? "I'M ATTENDING"
-    : style === "speaking"
-    ? "I'M SPEAKING"
-    : "INDUSTRY REP"
-
-  const badgeX = 80
-  const badgeY = 80
-  const badgeW = 340
-  const badgeH = 70
-  const badgeR = 24
-
-  ctx.fillStyle = badgeGradient
-  ctx.beginPath()
-  ctx.moveTo(badgeX + badgeR, badgeY)
-  ctx.lineTo(badgeX + badgeW - badgeR, badgeY)
-  ctx.quadraticCurveTo(badgeX + badgeW, badgeY, badgeX + badgeW, badgeY + badgeR)
-  ctx.lineTo(badgeX + badgeW, badgeY + badgeH - badgeR)
-  ctx.quadraticCurveTo(badgeX + badgeW, badgeY + badgeH, badgeX + badgeW - badgeR, badgeY + badgeH)
-  ctx.lineTo(badgeX + badgeR, badgeY + badgeH)
-  ctx.quadraticCurveTo(badgeX, badgeY + badgeH, badgeX, badgeY + badgeH - badgeR)
-  ctx.lineTo(badgeX, badgeY + badgeR)
-  ctx.quadraticCurveTo(badgeX, badgeY, badgeX + badgeR, badgeY)
-  ctx.closePath()
-  ctx.fill()
-
-  ctx.fillStyle = "#ffffff"
-  ctx.font = "bold 35px 'Nunito', sans-serif"
-  ctx.textAlign = "center"
-  ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + badgeH / 2 + 12)
-
-  // Name
+  ctx.textBaseline = "alphabetic"
   ctx.textAlign = "left"
-  ctx.fillStyle = "#ffffff"
-  const nameFontSize = name.length > 20 ? 72 : name.length > 15 ? 84 : 96
-  ctx.font = `800 ${nameFontSize}px 'Nunito', sans-serif`
-  ctx.fillText(name || "Your Name", 80, 480)
 
-  // Role
-  const hasRole = role.trim().length > 0
-  const hasOrg  = org.trim().length > 0
+  // Paper background and heavy ticket border
+  ctx.fillStyle = PAPER
+  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT)
+  ctx.strokeStyle = INK
+  ctx.lineWidth = 16
+  ctx.strokeRect(8, 8, CARD_WIDTH - 16, CARD_HEIGHT - 16)
 
-  if (hasRole) {
-    ctx.fillStyle = "rgba(255,255,255,0.6)"
-    ctx.font = "400 34px 'Open Sans', sans-serif"
-    ctx.fillText(role, 80, 548)
-  }
-
-  if (hasOrg) {
-    ctx.fillStyle = "rgba(255,255,255,0.4)"
-    ctx.font = "400 30px 'Open Sans', sans-serif"
-    ctx.fillText(org, 80, hasRole ? 594 : 548)
-  }
-
-  // Divider
-  const dividerGradient = ctx.createLinearGradient(80, 0, 600, 0)
-  dividerGradient.addColorStop(0, "#E91E8C")
-  dividerGradient.addColorStop(0.5, "#7C3AED")
-  dividerGradient.addColorStop(1, "rgba(249,115,22,0)")
-  ctx.strokeStyle = dividerGradient
-  ctx.lineWidth = 2
+  // Coloured stub along the bottom, separated by a perforation
+  const stubY = 800
+  ctx.fillStyle = badgeColors[style].bg
+  ctx.fillRect(16, stubY, CARD_WIDTH - 32, CARD_HEIGHT - stubY - 16)
+  ctx.strokeStyle = INK
+  ctx.lineWidth = 6
+  ctx.setLineDash([22, 14])
   ctx.beginPath()
-  ctx.moveTo(80, 650)
-  ctx.lineTo(600, 650)
+  ctx.moveTo(16, stubY)
+  ctx.lineTo(CARD_WIDTH - 16, stubY)
   ctx.stroke()
+  ctx.setLineDash([])
+
+  const badgeText = style === "attending" ? "I'M ATTENDING" : style === "speaking" ? "I'M SPEAKING" : "INDUSTRY REP"
+  ctx.fillStyle = badgeColors[style].fg
+  ctx.font = `600 34px ${MONO}`
+  ctx.fillText("ADMIT ONE", 80, stubY + 70)
+  heavy(ctx, 72)
+  ctx.fillText(badgeText, 80, stubY + 150)
+  heavy(ctx, 72)
+  ctx.textAlign = "right"
+  ctx.fillText(`${event.year}`, CARD_WIDTH - 80, stubY + 150)
+  ctx.textAlign = "left"
 
   // Event name
-  ctx.fillStyle = "#ffffff"
-  ctx.font = "800 52px 'Nunito', sans-serif"
-  ctx.fillText("Tech Industry Night", 80, 750)
+  ctx.fillStyle = INK
+  ctx.font = `600 28px ${MONO}`
+  ctx.fillText("TECH INDUSTRY NIGHT", 80, 100)
 
-  const yearGradient = ctx.createLinearGradient(80, 0, 400, 0)
-  yearGradient.addColorStop(0, "#E91E8C")
-  yearGradient.addColorStop(0.5, "#7C3AED")
-  yearGradient.addColorStop(1, "#F97316")
-  ctx.fillStyle = yearGradient
-  ctx.font = "800 52px 'Nunito', sans-serif"
-  ctx.fillText(`${event.year}`, 80, 812)
+  // Photo: square, ink border, hard shadow
+  const size = 300, px = CARD_WIDTH - size - 90, py = 150
+  ctx.fillStyle = INK
+  ctx.fillRect(px + 12, py + 12, size, size)
+  ctx.fillStyle = "#E7E5DC"
+  ctx.fillRect(px, py, size, size)
+  if (photo) {
+    const side = Math.min(photo.width, photo.height)
+    ctx.drawImage(photo, (photo.width - side) / 2, (photo.height - side) / 2, side, side, px, py, size, size)
+  }
+  ctx.strokeStyle = INK
+  ctx.lineWidth = 8
+  ctx.strokeRect(px, py, size, size)
 
-  ctx.fillStyle = "rgba(255,255,255,0.5)"
-  ctx.font = "400 28px 'Open Sans', sans-serif"
-  ctx.fillText("Friday 14 August 2026  ·  Gardens Theatre, QUT", 80, 890)
+  // Name, role, organisation (name wraps into the space left of the photo)
+  ctx.fillStyle = INK
+  const nameSize = name.length > 20 ? 84 : name.length > 12 ? 104 : 124
+  heavy(ctx, nameSize)
+  const words = (name || "Your Name").toUpperCase().split(" ")
+  const lines: string[] = []
+  let cur = ""
+  for (const w of words) {
+    const t = cur ? `${cur} ${w}` : w
+    if (cur && ctx.measureText(t).width > px - 120) { lines.push(cur); cur = w } else cur = t
+  }
+  lines.push(cur)
+  let y = 260
+  for (const l of lines.slice(0, 3)) { ctx.fillText(l, 80, y); y += nameSize * 0.95 }
 
-  ctx.fillStyle = "rgba(255,255,255,0.3)"
-  ctx.font = "400 24px 'Open Sans', sans-serif"
-  ctx.fillText("techindustrynight.com", 80, 1000)
+  ctx.font = `600 36px ${MONO}`
+  y = Math.max(y + 40, 560)
+  if (role.trim()) { ctx.fillText(role, 80, y); y += 56 }
+  if (org.trim())  { ctx.fillStyle = "#4A4944"; ctx.fillText(org, 80, y) }
+
+  // Date / venue placeholders until confirmed, then site
+  ctx.fillStyle = INK
+  ctx.font = `600 30px ${MONO}`
+  ctx.fillText(`${event.dateLabel} ${event.year} · ${event.venue}`, 80, 720)
+  ctx.fillStyle = "#4A4944"
+  ctx.font = `400 26px ${MONO}`
+  ctx.fillText("techindustrynight.com", 80, 765)
 }
 
 export default function SocialCard() {
@@ -216,11 +138,20 @@ export default function SocialCard() {
   const canvasRef         = useRef<HTMLCanvasElement>(null)
   const fileInputRef      = useRef<HTMLInputElement>(null)
 
+  const [fontsReady, setFontsReady] = useState(false)
+  useEffect(() => {
+    // Canvas won't wait for web fonts, so load them first and redraw.
+    Promise.all([
+      document.fonts.load(`900 40px ${HEAD}`),
+      document.fonts.load(`600 20px ${MONO}`),
+    ]).finally(() => setFontsReady(true))
+  }, [])
+
   useEffect(() => {
     if (canvasRef.current) {
       drawCard(canvasRef.current, name, role, org, style, photo)
     }
-  }, [name, role, org, style, photo])
+  }, [name, role, org, style, photo, fontsReady])
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -277,7 +208,7 @@ export default function SocialCard() {
             Share the Night
           </p>
           <h1 className="font-heading font-extrabold text-4xl md:text-5xl">
-            Your <span className="text-brand-gradient">TIN Card</span>
+            Your <span className="text-violet">TIN Card</span>
           </h1>
           <p className="text-muted-foreground max-w-sm mx-auto">
             Generate a personalised card to share on LinkedIn or Instagram and
@@ -294,22 +225,20 @@ export default function SocialCard() {
           <div className="flex flex-col gap-6 w-full lg:w-80 shrink-0">
             {/* Style selector */}
             <div className="flex flex-col gap-2">
-              <p className="font-heading font-semibold text-sm">Card Type</p>
-              <div className="flex flex-col gap-2">
+              <p id="card-type-label" className="font-heading font-semibold text-sm">Card Type</p>
+              <div role="group" aria-labelledby="card-type-label" className="flex flex-col gap-2">
                 {cardStyles.map((s) => (
                   <button
                     key={s.id}
+                    type="button"
+                    aria-pressed={style === s.id}
                     onClick={() => setStyle(s.id)}
-                    className={`flex flex-col gap-0.5 p-3 rounded-xl border text-left transition-all duration-200 ${
-                      style === s.id
-                        ? "border-primary/40 bg-primary/5"
-                        : "border-border bg-card hover:border-primary/20 hover:bg-muted/30"
+                    className={`flex flex-col gap-0.5 p-3 border-2 border-ink text-left transition-colors duration-150 ${
+                      style === s.id ? "bg-lime shadow-hard-sm" : "bg-white hover:bg-muted"
                     }`}
                   >
-                    <span className={`font-heading font-semibold text-sm ${
-                      style === s.id ? "text-primary" : "text-foreground"
-                    }`}>
-                      {s.label}
+                    <span className="font-heading font-semibold text-sm">
+                      {style === s.id ? "✓ " : ""}{s.label}
                     </span>
                     <span className="text-xs text-muted-foreground">
                       {s.subtitle}
@@ -321,13 +250,13 @@ export default function SocialCard() {
 
             {/* Photo upload */}
             <div className="flex flex-col gap-2">
-              <label className="font-heading font-semibold text-sm">
+              <p className="font-heading font-semibold text-sm">
                 Your Photo{" "}
                 <span className="text-muted-foreground font-normal">(optional)</span>
-              </label>
+              </p>
               {photo && photoUrl ? (
                 <div className="flex items-center gap-3 p-3 rounded-xl border border-border bg-muted/20">
-                  <div className="h-12 w-12 rounded-full overflow-hidden shrink-0">
+                  <div className="h-12 w-12 overflow-hidden shrink-0">
                     <img
                       src={photoUrl}
                       alt="Your photo"
@@ -354,7 +283,7 @@ export default function SocialCard() {
                   onClick={() => fileInputRef.current?.click()}
                   className="flex flex-col items-center justify-center gap-2 p-6 rounded-xl border border-dashed border-border bg-muted/20 hover:border-primary/40 hover:bg-muted/30 transition-all text-muted-foreground"
                 >
-                  <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
+                  <div className="h-10 w-10 bg-muted flex items-center justify-center">
                     <Upload className="size-4" />
                   </div>
                   <span className="text-sm">Click to upload a photo</span>
@@ -372,10 +301,11 @@ export default function SocialCard() {
 
             {/* Name */}
             <div className="flex flex-col gap-2">
-              <label className="font-heading font-semibold text-sm">
+              <label htmlFor="tin-name" className="font-heading font-semibold text-sm">
                 Your Name
               </label>
               <Input
+                id="tin-name"
                 placeholder="Jane Smith"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -385,11 +315,12 @@ export default function SocialCard() {
 
             {/* Role */}
             <div className="flex flex-col gap-2">
-              <label className="font-heading font-semibold text-sm">
+              <label htmlFor="tin-role" className="font-heading font-semibold text-sm">
                 Role / Degree{" "}
                 <span className="text-muted-foreground font-normal">(optional)</span>
               </label>
               <Input
+                id="tin-role"
                 placeholder="Computer Science Student"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
@@ -399,11 +330,12 @@ export default function SocialCard() {
 
             {/* Organisation */}
             <div className="flex flex-col gap-2">
-              <label className="font-heading font-semibold text-sm">
+              <label htmlFor="tin-org" className="font-heading font-semibold text-sm">
                 Organisation / University{" "}
                 <span className="text-muted-foreground font-normal">(optional)</span>
               </label>
               <Input
+                id="tin-org"
                 placeholder="Queensland University of Technology"
                 value={org}
                 onChange={(e) => setOrg(e.target.value)}
@@ -415,7 +347,7 @@ export default function SocialCard() {
             <div className="flex flex-col gap-2">
               <Button
                 onClick={handleDownload}
-                className="bg-brand-gradient text-white border-0 hover:opacity-90 transition-opacity w-full"
+                className="bg-violet text-white hover:bg-ink w-full"
               >
                 <Download className="size-4 mr-2" /> Download Card
               </Button>

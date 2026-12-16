@@ -41,7 +41,7 @@ function Lightbox({ photos, index, onClose, onPrev, onNext }: LightboxProps) {
       {/* Close */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 h-10 w-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+        className="absolute top-4 right-4 h-10 w-10 bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
       >
         <X className="size-5" />
       </button>
@@ -76,7 +76,7 @@ function Lightbox({ photos, index, onClose, onPrev, onNext }: LightboxProps) {
       {index > 0 && (
         <button
           onClick={(e) => { e.stopPropagation(); onPrev() }}
-          className="absolute left-4 h-10 w-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute left-4 h-10 w-10 bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -86,7 +86,7 @@ function Lightbox({ photos, index, onClose, onPrev, onNext }: LightboxProps) {
       {index < photos.length - 1 && (
         <button
           onClick={(e) => { e.stopPropagation(); onNext() }}
-          className="absolute right-4 h-10 w-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute right-4 h-10 w-10 bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
         >
           <ChevronRight className="size-5" />
         </button>
@@ -230,7 +230,7 @@ export default function Gallery() {
             Event Highlights
           </p>
           <h1 className="font-heading font-extrabold text-4xl md:text-5xl">
-            Past <span className="text-brand-gradient">Events</span>
+            Past <span className="text-violet">Events</span>
           </h1>
           <p className="text-muted-foreground max-w-xl mx-auto">
             A look back at the moments, connections, and memories made at
@@ -244,7 +244,7 @@ export default function Gallery() {
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-3">
                 <h2 className="font-heading font-bold text-2xl">{event.year}</h2>
-                <Badge className="bg-brand-gradient text-white border-0">
+                <Badge className="bg-violet text-white hover:bg-ink">
                   {event.postEvent ? "Coming Soon" : "Upcoming"}
                 </Badge>
               </div>
@@ -252,7 +252,7 @@ export default function Gallery() {
             </div>
 
             <div className="flex flex-col items-center justify-center py-20 gap-4 rounded-2xl border border-dashed border-border bg-muted/20 text-center">
-              <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center">
+              <div className="h-16 w-16 bg-muted flex items-center justify-center">
                 <Images className="size-8 text-muted-foreground" />
               </div>
               <div className="flex flex-col gap-1">
@@ -262,11 +262,9 @@ export default function Gallery() {
                 </p>
               </div>
               {!event.postEvent && (
-                <Button className="bg-brand-gradient text-white border-0 mt-2">
-                  <a href={event.ticketingUrl} target="_blank" rel="noreferrer">
+                <Button className="bg-violet text-white hover:bg-ink mt-2" render={<a href={event.ticketingUrl} target="_blank" rel="noreferrer" />}>
                     Get Your Ticket
-                  </a>
-                </Button>
+                  </Button>
               )}
             </div>
           </motion.div>

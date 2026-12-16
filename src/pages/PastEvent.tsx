@@ -44,7 +44,7 @@ function StatItem({ value, suffix, label, start }: StatItemProps) {
 			variants={fadeUpItem}
 			className="flex flex-col items-center justify-center gap-2 text-center"
 		>
-			<span className="font-heading font-extrabold text-3xl md:text-6xl flex items-baseline gap-1 text-brand-gradient">
+			<span className="font-heading font-extrabold text-3xl md:text-6xl flex items-baseline gap-1 text-violet">
 				<span>{count}</span>
 				<span>{suffix}</span>
 			</span>
@@ -115,7 +115,7 @@ export default function PastEvent() {
 					</p>
 					<h1 className="font-heading font-extrabold text-5xl md:text-7xl leading-tight">
 						TIN{" "}
-						<span className="text-brand-gradient">{pastEvent.year}</span>
+						<span className="text-violet">{pastEvent.year}</span>
 					</h1>
 					<p className="text-xl md:text-2xl text-muted-foreground font-heading">
 						{pastEvent.tagline}
@@ -167,13 +167,13 @@ export default function PastEvent() {
 						</p>
 						<h2 className="font-heading font-bold text-3xl md:text-4xl">
 							The Night in{" "}
-							<span className="text-brand-gradient">Brief</span>
+							<span className="text-violet">Brief</span>
 						</h2>
 					</div>
 					<ul className="flex flex-col gap-4">
 						{pastEvent.highlights.map((point, i) => (
 							<li key={i} className="flex items-start gap-3">
-								<span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+								<span className="mt-1.5 h-1.5 w-1.5 bg-primary shrink-0" />
 								<p className="text-muted-foreground">{point}</p>
 							</li>
 						))}
@@ -197,7 +197,7 @@ export default function PastEvent() {
 								</p>
 								<h2 className="font-heading font-bold text-3xl md:text-4xl">
 									{pastEvent.year}{" "}
-									<span className="text-brand-gradient">Speakers</span>
+									<span className="text-violet">Speakers</span>
 								</h2>
 							</motion.div>
 
@@ -255,7 +255,7 @@ export default function PastEvent() {
 					variants={fadeUpItem}
 					className="flex flex-col items-center gap-4 py-16 rounded-2xl border border-dashed border-border bg-muted/20 text-center"
 				>
-					<div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center">
+					<div className="h-16 w-16 bg-muted flex items-center justify-center">
 						<Images className="size-8 text-muted-foreground" />
 					</div>
 					<div className="flex flex-col gap-1">
@@ -268,7 +268,7 @@ export default function PastEvent() {
 						</p>
 					</div>
 					<Link to="/gallery">
-						<Button className="bg-brand-gradient text-white border-0 hover:opacity-90 transition-opacity mt-2">
+						<Button className="bg-violet text-white hover:bg-ink mt-2">
 							View Gallery <ArrowRight className="size-3.5 ml-1" />
 						</Button>
 					</Link>

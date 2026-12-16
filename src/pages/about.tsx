@@ -8,7 +8,6 @@ import { event } from "@/data/event"
 const stats = [
 	{ value: "200+", label: "Students Attended" },
 	{ value: "30+",  label: "Industry Reps" },
-	{ value: "12",   label: "Organising Clubs" },
 	{ value: "5th",  label: "Year Running" },
 ]
 
@@ -73,7 +72,7 @@ export default function About() {
           </p>
           <h1 className="font-heading font-extrabold text-4xl md:text-5xl">
             Built by students,{" "}
-            <span className="text-brand-gradient">for students</span>
+            <span className="text-violet">for students</span>
           </h1>
           <p className="text-muted-foreground leading-relaxed">
             Tech Industry Night is Brisbane's flagship student-led technology
@@ -86,11 +85,11 @@ export default function About() {
         {/* Stats */}
         <motion.div
           variants={fadeUpItem}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 py-10 border-y border-border"
+          className="grid grid-cols-3 gap-6 py-10 border-y border-border"
         >
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center text-center gap-1">
-              <span className="font-heading font-extrabold text-4xl text-brand-gradient">
+              <span className="font-heading font-extrabold text-4xl text-violet">
                 {stat.value}
               </span>
               <span className="text-xs text-muted-foreground uppercase tracking-widest">
@@ -146,7 +145,7 @@ export default function About() {
             {disciplines.map((d) => (
               <span
                 key={d}
-                className="text-xs px-3 py-1.5 rounded-full border border-border bg-muted/30 text-muted-foreground"
+                className="text-xs px-3 py-1.5 border border-border bg-muted/30 text-muted-foreground"
               >
                 {d}
               </span>
@@ -164,8 +163,8 @@ export default function About() {
               <div key={entry.year} className="flex gap-6">
                 {/* Spine */}
                 <div className="flex flex-col items-center">
-                  <div className={`mt-1.5 h-3 w-3 rounded-full shrink-0 ring-2 ring-background ${
-                    entry.isCurrent ? "bg-brand-pink" : "bg-muted-foreground"
+                  <div className={`mt-1.5 h-3 w-3 shrink-0 ring-2 ring-background ${
+                    entry.isCurrent ? "bg-pink" : "bg-muted-foreground"
                   }`} />
                   {index < timeline.length - 1 && (
                     <div className="flex-1 w-px bg-border mt-1" />
@@ -176,7 +175,7 @@ export default function About() {
                 <div className="flex flex-col gap-1 pb-8">
                   <div className="flex items-center gap-3">
                     <span className={`font-heading font-bold text-sm ${
-                      entry.isCurrent ? "text-brand-gradient" : "text-muted-foreground"
+                      entry.isCurrent ? "text-violet" : "text-muted-foreground"
                     }`}>
                       {entry.year}
                     </span>
@@ -212,15 +211,11 @@ export default function About() {
 						there's a place for you at TIN {event.year}.
 					</p>
 					<div className="flex flex-wrap gap-3 justify-center">
-						<Button className="bg-brand-gradient text-white border-0 hover:opacity-90 transition-opacity">
-						<a href={event.ticketingUrl} target="_blank" rel="noreferrer">
+						<Button className="bg-violet text-white hover:bg-ink" render={<a href={event.ticketingUrl} target="_blank" rel="noreferrer" />}>
 							Get Your Ticket
-						</a>
 						</Button>
-						<Button variant="outline">
-						<a href={`mailto:${event.email.industry}`}>
+						<Button variant="outline" render={<a href={`mailto:${event.email.industry}`} />}>
 							Industry Enquiries
-						</a>
 						</Button>
 					</div>
 					</motion.div>

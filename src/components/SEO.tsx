@@ -9,7 +9,7 @@ interface SEOProps {
 }
 
 const baseUrl = "https://techindustrynight.com"
-const defaultDescription = "The flagship networking event for students, founders, and industry leaders. Bridge the gap between academia and industry at Tech Industry Night 2026."
+const defaultDescription = `The flagship networking event for students, founders, and industry leaders. Bridge the gap between academia and industry at Tech Industry Night ${event.year}.`
 const defaultImage = `${baseUrl}/tin-og.png`
 
 function SEO({ title, description, image, url }: SEOProps) {
@@ -42,7 +42,7 @@ function SEO({ title, description, image, url }: SEOProps) {
 			<meta name="twitter:image" content={metaImage} />
 
 			{/* Extra */}
-			<meta name="theme-color" content="#E91E8C" />
+			<meta name="theme-color" content="#F4F3EE" />
 		</Helmet>
   	)
 }

@@ -23,7 +23,7 @@ export default function PastEvents() {
 						Archive
 					</p>
 					<h1 className="font-heading font-extrabold text-4xl md:text-5xl">
-						Past <span className="text-brand-gradient">Events</span>
+						Past <span className="text-violet">Events</span>
 					</h1>
 					<p className="text-muted-foreground max-w-xl">
 						Every year of Tech Industry Night — the nights, the numbers, and the
@@ -44,7 +44,7 @@ export default function PastEvents() {
 								<CardContent className="p-6 flex flex-col sm:flex-row sm:items-center gap-6">
 									{/* Year + tagline */}
 									<div className="flex flex-col gap-1 min-w-30">
-										<span className="font-heading font-extrabold text-4xl text-brand-gradient">
+										<span className="font-heading font-extrabold text-4xl text-violet">
 											{pe.year}
 										</span>
 										<span className="text-sm text-muted-foreground font-heading">

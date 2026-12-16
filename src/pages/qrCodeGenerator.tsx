@@ -36,43 +36,36 @@ function QRGenerator() {
     const ctx = branded.getContext("2d")
     if (!ctx) return
 
-    // Background
-    ctx.fillStyle = "#0D0F1A"
+    // Paper background with a heavy ink border
+    ctx.fillStyle = "#F4F3EE"
     ctx.fillRect(0, 0, branded.width, branded.height)
-
-    // Gradient border
-    const gradient = ctx.createLinearGradient(0, 0, branded.width, branded.height)
-    gradient.addColorStop(0, "#E91E8C")
-    gradient.addColorStop(0.5, "#7C3AED")
-    gradient.addColorStop(1, "#F97316")
-    ctx.strokeStyle = gradient
-    ctx.lineWidth = 4
-    ctx.strokeRect(2, 2, branded.width - 4, branded.height - 4)
+    ctx.strokeStyle = "#111111"
+    ctx.lineWidth = 8
+    ctx.strokeRect(4, 4, branded.width - 8, branded.height - 8)
 
     // QR code
     ctx.drawImage(canvas, padding, padding)
 
     // Branding text
-    ctx.fillStyle = "#ffffff"
-    ctx.font = "bold 16px Nunito, sans-serif"
+    ctx.fillStyle = "#111111"
     ctx.textAlign = "center"
+    ctx.font = "900 20px 'Archivo Variable', sans-serif"
     ctx.fillText(
-      `Tech Industry Night ${event.year}`,
+      `TECH INDUSTRY NIGHT ${event.year}`,
       branded.width / 2,
-      canvas.height + padding + 28
+      canvas.height + padding + 30
     )
-
-    ctx.fillStyle = "#9ca3af"
-    ctx.font = "12px Open Sans, sans-serif"
+    ctx.fillStyle = "#4A4944"
+    ctx.font = "600 12px 'JetBrains Mono Variable', monospace"
     ctx.fillText(
       "techindustrynight.com",
       branded.width / 2,
-      canvas.height + padding + 48
+      canvas.height + padding + 50
     )
 
     // Download
     const link = document.createElement("a")
-    link.download = "tin-2026-linkedin-qr.png"
+    link.download = `tin-${event.year}-linkedin-qr.png`
     link.href = branded.toDataURL("image/png")
     link.click()
   }
@@ -91,7 +84,7 @@ function QRGenerator() {
             Networking Tool
           </p>
           <h1 className="font-heading font-extrabold text-4xl md:text-5xl">
-            Your <span className="text-brand-gradient">LinkedIn</span> QR Code
+            Your <span className="text-violet">LinkedIn</span> QR Code
           </h1>
           <p className="text-muted-foreground max-w-sm mx-auto">
             Generate a branded QR code for your LinkedIn profile. Screenshot it
@@ -106,6 +99,7 @@ function QRGenerator() {
               <IconBrandLinkedin className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <Input
                 type="url"
+                aria-label="LinkedIn profile URL"
                 placeholder="https://linkedin.com/in/your-profile"
                 value={url}
                 onChange={(e) => {
@@ -119,13 +113,13 @@ function QRGenerator() {
             <Button
               onClick={handleGenerate}
               disabled={!isValid}
-              className="bg-brand-gradient text-white border-0 hover:opacity-90 transition-opacity shrink-0"
+              className="bg-violet text-white hover:bg-ink shrink-0"
             >
               Generate
             </Button>
           </div>
           {url && !isValid && (
-            <p className="text-xs text-destructive">
+            <p role="alert" className="text-xs text-destructive">
               Please enter a valid LinkedIn profile URL — e.g. https://linkedin.com/in/your-name
             </p>
           )}
@@ -140,17 +134,13 @@ function QRGenerator() {
             className="flex flex-col items-center gap-6"
           >
             {/* Branded QR preview */}
-            <div className="p-6 rounded-2xl bg-[#0D0F1A] flex flex-col items-center gap-4 w-full" style={{
-              boxShadow: "0 0 0 3px transparent",
-              background: "linear-gradient(#0D0F1A, #0D0F1A) padding-box, linear-gradient(135deg, #E91E8C, #7C3AED, #F97316) border-box",
-              border: "3px solid transparent",
-            }}>
-              <div ref={canvasRef} className="rounded-xl overflow-hidden bg-white p-3">
+            <div className="p-6 bg-paper border-2 border-ink shadow-hard flex flex-col items-center gap-4 w-full">
+              <div ref={canvasRef} className="bg-white p-3 border-2 border-ink">
                 <QRCodeCanvas
                   value={url.trim()}
                   size={220}
                   bgColor="#ffffff"
-                  fgColor="#0D0F1A"
+                  fgColor="#111111"
                   level="H"
                   imageSettings={{
                     src: "/logo-dark.svg",
@@ -161,10 +151,8 @@ function QRGenerator() {
                 />
               </div>
               <div className="flex flex-col items-center gap-1">
-                <p className="font-heading font-bold text-white text-sm">
-                  Tech Industry Night {event.year}
-                </p>
-                <p className="text-xs text-gray-400">techindustrynight.com</p>
+                <p className="font-heading text-lg">Tech Industry Night {event.year}</p>
+                <p className="label-mono text-ink-soft">techindustrynight.com</p>
               </div>
             </div>
 

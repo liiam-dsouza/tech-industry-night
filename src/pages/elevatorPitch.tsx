@@ -85,10 +85,10 @@ export default function ElevatorPitch() {
   const strokeOffset  = circumference * (1 - progress / 100)
 
   const arcColor =
-    timerState === "success"  ? "#22c55e" :
-    timerState === "overtime" ? "#ef4444" :
-    timeLeft <= 5             ? "#F97316" :
-    "#7C3AED"
+    timerState === "success"  ? "#0B7A3B" :
+    timerState === "overtime" ? "#C4122F" :
+    timeLeft <= 5             ? "#111111" :
+    "#3A2BE0"
 
   const displayTime = timerState === "overtime"
     ? `+${overtime}s`
@@ -115,7 +115,7 @@ export default function ElevatorPitch() {
             Networking Tool
           </p>
           <h1 className="font-heading font-extrabold text-4xl md:text-5xl">
-            Elevator <span className="text-brand-gradient">Pitch Timer</span>
+            Elevator <span className="text-violet">Pitch Timer</span>
           </h1>
           <p className="text-muted-foreground max-w-sm mx-auto">
             You've got 30 seconds to make an impression. Practise until it feels
@@ -127,7 +127,7 @@ export default function ElevatorPitch() {
         <motion.div variants={fadeUpItem} className="flex flex-col md:flex-row gap-8 items-start">
 
 		{/* Timer — left */}
-		<div className="flex flex-col items-center gap-6 shrink-0 w-1/3">
+		<div className="flex flex-col items-center gap-6 shrink-0 w-full md:w-1/3">
 			<div className="relative">
 			<svg width="160" height="160" viewBox="0 0 160 160">
 				<circle
@@ -164,7 +164,6 @@ export default function ElevatorPitch() {
 					exit={{ opacity: 0, y: -6 }}
 					transition={{ duration: 0.15 }}
 					className="font-heading font-extrabold text-3xl tabular-nums"
-					style={{ color: arcColor }}
 				>
 					{displayTime}
 				</motion.span>
@@ -183,6 +182,7 @@ export default function ElevatorPitch() {
 				animate={{ opacity: 1, y: 0 }}
 				exit={{ opacity: 0, y: -6 }}
 				transition={{ duration: 0.2 }}
+				aria-live="polite"
 				className="text-center flex flex-col gap-1"
 			>
 				<p className="font-heading font-bold text-lg">{statusMessage.title}</p>
@@ -195,7 +195,7 @@ export default function ElevatorPitch() {
 			{timerState === "idle" && (
 				<Button
 				onClick={start}
-				className="bg-brand-gradient text-white border-0 hover:opacity-90 transition-opacity"
+				className="bg-violet text-white hover:bg-ink"
 				size="lg"
 				>
 				<Play className="size-4 mr-2" /> Start
@@ -209,7 +209,7 @@ export default function ElevatorPitch() {
 			{(timerState === "success" || timerState === "overtime") && (
 				<Button
 				onClick={reset}
-				className="bg-brand-gradient text-white border-0 hover:opacity-90 transition-opacity"
+				className="bg-violet text-white hover:bg-ink"
 				size="lg"
 				>
 				<RotateCcw className="size-4 mr-2" /> Try Again
@@ -228,6 +228,7 @@ export default function ElevatorPitch() {
 			</span>
 			</div>
 			<Textarea
+			aria-label="Your pitch"
 			placeholder="Hi, I'm [name], a [year] [degree] student at QUT. I'm passionate about [interest] and have been working on [project/experience]. I'm looking for [internship/grad role/advice] in [field]..."
 			value={pitch}
 			onChange={(e) => setPitch(e.target.value)}
@@ -249,7 +250,7 @@ export default function ElevatorPitch() {
             {tips.map((tip, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
                 <span
-                  className="font-heading font-bold text-xs shrink-0 mt-0.5 h-5 w-5 rounded-full flex items-center justify-center text-white bg-brand-gradient"
+                  className="font-heading font-bold text-xs shrink-0 mt-0.5 h-5 w-5 flex items-center justify-center text-white bg-violet"
                 >
                   {i + 1}
                 </span>
